@@ -5,7 +5,7 @@ require "db.php";
 // Variable to store success or error message
 $message = "";
 
-// Only run this code after the form is submitted
+// run this after the form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Get values from the HTML form
@@ -16,14 +16,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $deptId = $_POST["department_id"];
     $dept = $_POST["department_name"];
 
-    // Prepare the SQL statement
     $stmt = $conn->prepare(
         "INSERT INTO employees
         (emp_name, job_name, salary, hire_date, department_id, department_name)
         VALUES (?, ?, ?, ?, ?, ?)"
     );
 
-    // Bind the values to the placeholders
+    // Bind values to the placeholders
     $stmt->bind_param(
         "ssdsis",
         $name,
@@ -56,7 +55,6 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Demo</title>
 
-    <!-- External CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
